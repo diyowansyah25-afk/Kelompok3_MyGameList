@@ -21,7 +21,6 @@ import com.kelompok3.mygamelist.models.Game;
 
 public class DetailFragment extends Fragment {
 
-
     public static final String ARG_GAME_ID = "game_id";
 
     private ImageView ivDetailImage;
@@ -38,7 +37,6 @@ public class DetailFragment extends Fragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         dbHelper = new DatabaseHelper(getContext());
-        // Ambil ID game dari arguments
         if (getArguments() != null) {
             gameId = getArguments().getInt(ARG_GAME_ID);
         }
@@ -65,10 +63,9 @@ public class DetailFragment extends Fragment {
     }
 
     private void loadGameDetails() {
-        currentGame = dbHelper.getGame(gameId);
+        currentGame = dbHelper.getGame(gameId); // Ambil dari SQLite
 
         if (currentGame != null) {
-
             ivDetailImage.setImageResource(currentGame.getImageResId());
             tvTitle.setText(currentGame.getTitle());
             tvGenre.setText(currentGame.getGenre());
@@ -80,19 +77,17 @@ public class DetailFragment extends Fragment {
 
     private void saveChanges() {
         if (currentGame != null) {
-
             float newRating = rbDetailRating.getRating();
             boolean isFavorite = cbFavorite.isChecked();
 
             currentGame.setRating(newRating);
             currentGame.setFavorite(isFavorite);
 
-
+            // Update ke SQLite
             int rowsAffected = dbHelper.updateGame(currentGame);
 
             if (rowsAffected > 0) {
                 Toast.makeText(getContext(), "Perubahan disimpan", Toast.LENGTH_SHORT).show();
-
                 getActivity().getSupportFragmentManager().popBackStack();
             } else {
                 Toast.makeText(getContext(), "Gagal menyimpan", Toast.LENGTH_SHORT).show();

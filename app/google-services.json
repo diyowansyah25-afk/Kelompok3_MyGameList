@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "309852310288",
+    "project_id": "mygamelist-9a899",
+    "storage_bucket": "mygamelist-9a899.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309852310288:android:ae471309529343454cf395",
+        "android_client_info": {
+          "package_name": "com.kelompok3.mygamelist"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiiGcmZbRTQOU5Pzeu3M_s70tFLsqbXbI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

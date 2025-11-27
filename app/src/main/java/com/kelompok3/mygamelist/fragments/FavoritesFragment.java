@@ -71,7 +71,7 @@ public class FavoritesFragment extends Fragment {
     }
 
     private void loadFavoriteGames() {
-        favoriteGameList = dbHelper.getFavoriteGames();
+        favoriteGameList = dbHelper.getFavoriteGames(); // Tetap ambil dari SQLite
 
         if (favoriteGameList.isEmpty()) {
             tvEmptyFavorites.setVisibility(View.VISIBLE);

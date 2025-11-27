@@ -1,4 +1,4 @@
-package com.kelompok3.mygamelist.fragments; // PASTIKAN PACKAGE INI BENAR
+package com.kelompok3.mygamelist.fragments;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -31,7 +31,6 @@ public class HomeFragment extends Fragment {
 
     private GameAdapter.OnGameListener gameListener;
 
-
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
@@ -63,7 +62,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        loadAllGames();
+        loadAllGames(); // Refresh data saat kembali ke halaman ini
     }
 
     private void setupRecyclerView() {
@@ -73,7 +72,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void loadAllGames() {
-        gameList = dbHelper.getAllGames();
+        gameList = dbHelper.getAllGames(); // Tetap ambil dari SQLite
         if (gameList.isEmpty()) {
             tvEmpty.setVisibility(View.VISIBLE);
             recyclerView.setVisibility(View.GONE);
